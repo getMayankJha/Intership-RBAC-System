@@ -78,6 +78,11 @@ export default function StudentDashboard() {
             />
           </div>
 
+          <a href={`/courses/${p.courseId}`}>
+            <button style={{ marginRight: "10px" }}>📖 View Course</button>
+          </a>
+
+
           {p.percentage === 100 ? (
             <button onClick={() => downloadCertificate(p.courseId)}>
               🎓 Download Certificate

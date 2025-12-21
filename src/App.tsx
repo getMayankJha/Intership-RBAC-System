@@ -4,6 +4,8 @@ import StudentDashboard from "./pages/StudentDashboard";
 import MentorDashboard from "./pages/MentorDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import ProtectedRoute from "./routes/ProtectedRoute";
+import CourseViewer from "./pages/CourseViewer";
+
 
 export default function App() {
   return (
@@ -34,6 +36,15 @@ export default function App() {
           element={
             <ProtectedRoute allowedRole="admin">
               <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/courses/:courseId"
+          element={
+            <ProtectedRoute allowedRole="student">
+              <CourseViewer />
             </ProtectedRoute>
           }
         />
