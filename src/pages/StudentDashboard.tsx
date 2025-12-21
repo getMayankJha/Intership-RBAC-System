@@ -16,6 +16,28 @@ export default function StudentDashboard() {
       .finally(() => setLoading(false));
   }, []);
 
+  const downloadCertificate = async (courseId: string) => {
+    try {
+      const res = await api.get(`/certificates/${courseId}`, {
+        responseType: "blob"
+      });
+
+      const blob = new Blob([res.data], { type: "application/pdf" });
+      const url = window.URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "certificate.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      window.URL.revokeObjectURL(url);
+    } catch {
+      alert("Failed to download certificate");
+    }
+  };
+
   if (loading) return <p>Loading...</p>;
 
   return (
@@ -38,7 +60,6 @@ export default function StudentDashboard() {
           <p><strong>Course ID:</strong> {p.courseId}</p>
           <p><strong>Progress:</strong> {p.percentage}%</p>
 
-          {/* Progress Bar */}
           <div
             style={{
               background: "#eee",
@@ -57,15 +78,10 @@ export default function StudentDashboard() {
             />
           </div>
 
-          {/* Certificate Button */}
           {p.percentage === 100 ? (
-            <a
-              href={`http://localhost:4000/api/certificates/${p.courseId}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <button>🎓 Download Certificate</button>
-            </a>
+            <button onClick={() => downloadCertificate(p.courseId)}>
+              🎓 Download Certificate
+            </button>
           ) : (
             <button disabled>Complete course to unlock certificate</button>
           )}
